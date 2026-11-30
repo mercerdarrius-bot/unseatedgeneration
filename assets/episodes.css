@@ -211,6 +211,7 @@ a.c-card:hover .c-title { color: var(--gold-light); }
 .c-soon-num { position: absolute; left: 18px; top: 8px; font-family: 'Playfair Display', serif; font-size: clamp(60px, 5.6vw, 92px); font-weight: 900; line-height: 1; color: rgba(255,255,255,0.11); }
 .c-soon-date { position: absolute; left: 14px; bottom: 14px; z-index: 2; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--white); background: rgba(10,10,10,0.55); border: 1px solid rgba(242,240,237,0.3); padding: 7px 11px; }
 .is-soon .c-num { color: var(--grey-pale); }
+.has-art .c-soon-date { top: 14px; bottom: auto; }
 .tone-1 { background: radial-gradient(120% 100% at 70% 80%, #7a4e14 0%, #3a240a 45%, #120b04 100%); }
 .tone-2 { background: radial-gradient(120% 100% at 30% 20%, #3a1a5a 0%, #1a0d2a 45%, #0d0614 100%); }
 .tone-3 { background: radial-gradient(120% 100% at 70% 20%, #16305e 0%, #0d1c3d 45%, #060810 100%); }

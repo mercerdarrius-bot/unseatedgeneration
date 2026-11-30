@@ -35,7 +35,7 @@ That one change updates the catalog at `/watch/`, the homepage, and the sitemap,
 | `runtime` | when live | `26:44` |
 | `hook` | when live | one sentence, shown on cards and in link previews |
 | `summary` | when live | list of short paragraphs for the episode page |
-| `thumb` | optional | a file in `/Photos`. Without it, the YouTube thumbnail is used |
+| `thumb` | optional | a file in `/Photos`. Shown on the upcoming tile before the premiere too. Without it, an upcoming episode shows its number and a live one uses the YouTube thumbnail |
 
 ## How the site is laid out
 

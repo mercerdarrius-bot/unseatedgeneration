@@ -164,15 +164,17 @@ def load():
         ep["label"] = (f'Season {ep["season"]} · ' if ep.get("season") else "") + f'Episode {ep["number"]}'
         ep["key"] = "-".join(str(x) for x in (ep["show"], ep.get("season"), ep["number"]) if x)
 
+        thumb = ep.get("thumb")
+        if thumb and not (ROOT / thumb.lstrip("/")).exists():
+            problems.append(f"{name}: thumbnail file {thumb} does not exist")
+        # An upcoming episode with its thumbnail shows it on its tile before the premiere.
+        ep["image"] = thumb
         if ep["live"]:
             for field in ("runtime", "hook", "summary"):
                 if not ep.get(field):
                     problems.append(f"{name}: a live episode needs \"{field}\"")
             if ep.get("runtime") and not re.fullmatch(r"(\d+:)?\d{1,2}:\d{2}", ep["runtime"]):
                 problems.append(f'{name}: "runtime" must look like 26:44')
-            thumb = ep.get("thumb")
-            if thumb and not (ROOT / thumb.lstrip("/")).exists():
-                problems.append(f"{name}: thumbnail file {thumb} does not exist")
             # No local artwork: use the thumbnail YouTube already serves for the video.
             ep["image"] = thumb or f'https://i.ytimg.com/vi/{ep["youtube"]}/maxresdefault.jpg'
             ep["image_abs"] = ep["image"] if ep["image"].startswith("http") else data["site"] + ep["image"]
@@ -394,10 +396,12 @@ def tile(ep, level):
           </a>
         </li>"""
     tone = f"tone-{(ep['number'] - 1) % 4 + 1}" if ep["show"] == "series" else "tone-cm"
+    art = (f'<img src="{esc(ep["image"])}" alt="" width="1280" height="720" loading="lazy" />' if ep.get("image")
+           else f'<span class="c-soon-num" aria-hidden="true">{two(ep["number"])}</span>')
     return f"""        <li class="c-tile is-soon">
           <div class="c-card">
-            <span class="c-thumb {tone}">
-              <span class="c-soon-num" aria-hidden="true">{two(ep['number'])}</span>
+            <span class="c-thumb {'has-art' if ep.get('image') else tone}">
+              {art}
               <span class="c-soon-date">Premieres {when(ep)}</span>
             </span>
             <span class="c-num">Episode {ep['number']} · Upcoming</span>
